@@ -1387,7 +1387,7 @@ body.lang-en #homeBoost{display:none!important}
     <div class="sec-title"><span class="sec-title-icon">🛠️</span><span class="sec-title-text">动词变位器 · 输入动词自动变</span></div>
     <div class="rule-box">
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <input id="conjIn" placeholder="输入动词原形，如 spielen / fahren" onkeydown="if(event.key==='Enter')runConj()" style="flex:1;min-width:170px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:15px;outline:none;font-family:inherit;box-shadow:var(--shadow)" lang="de">
+        <input id="conjIn" placeholder="输入动词原形，如 spielen / fahren" onkeydown="if(event.key==='Enter')runConj()" autocapitalize="off" autocorrect="off" spellcheck="false" style="flex:1;min-width:170px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:16px;outline:none;font-family:inherit;box-shadow:var(--shadow)" lang="de">
         <button class="btn" onclick="runConj()">变位</button>
       </div>
       <div style="margin-top:8px;font-size:12px;color:var(--text-dim)">试试：<span class="ph-try" onclick="conjEx('spielen')">spielen</span><span class="ph-try" onclick="conjEx('arbeiten')">arbeiten</span><span class="ph-try" onclick="conjEx('fahren')">fahren</span><span class="ph-try" onclick="conjEx('essen')">essen</span><span class="ph-try" onclick="conjEx('sein')">sein</span></div>
@@ -1492,7 +1492,7 @@ body.lang-en #homeBoost{display:none!important}
     <div class="art-legend de-only-block"><span>名词按词性上色：</span><b class="art-der">der</b> <b class="art-die">die</b> <b class="art-das">das</b><button type="button" id="artToggleBtn" class="art-toggle" aria-pressed="true" onclick="artColorToggle()">🎨 上色</button></div>
 
     <div class="search-wrap">
-      <input type="text" id="searchInput" placeholder="搜索德语、中文或谐音..." oninput="filterPhrases()">
+      <input type="text" id="searchInput" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="搜索德语、中文或谐音..." oninput="filterPhrases()">
       <span class="search-icon">🔍</span>
     </div>
     <div id="recentSearch" class="recent-row"></div>
@@ -1689,7 +1689,7 @@ body.lang-en #homeBoost{display:none!important}
     <div class="hero-label" style="text-align:center;padding-top:20px">Originalton</div>
     <h2 class="page-title">🎬 原声例句</h2>
     <p style="text-align:center;font-size:13px;color:var(--text-dim);margin:0 0 12px">德国人在真实视频里怎么说：搜一个词或一句话<br>点一下只播说这句的那几秒，可慢放、重播、换一幕</p>
-    <form class="say-row" onsubmit="clSearch();return false" role="search"><input type="search" id="clInput" enterkeyhint="search" autocomplete="off" aria-label="搜原声例句" placeholder="输入德语或中文，如 Wetter / 天气"><button type="submit" class="say-go">搜</button></form>
+    <form class="say-row" onsubmit="clSearch();return false" role="search"><input type="search" id="clInput" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" autocomplete="off" aria-label="搜原声例句" placeholder="输入德语或中文，如 Wetter / 天气"><button type="submit" class="say-go">搜</button></form>
     <div style="text-align:center;margin:0 0 12px"><button class="btn" type="button" onclick="clOpen('',1)">🎲 随便听一句</button></div>
     <div class="say-chips" id="clChips"></div>
     <div style="text-align:center;font-size:12px;margin:0 0 12px"><a href="#phrases" onclick="clToPhrases();return false" style="color:var(--gold-text)">📖 先学这句话怎么说 → 去词句页搜同样的词</a></div>
@@ -2193,18 +2193,18 @@ body{padding-bottom:var(--tab-h)}
         <button id="tabReg" onclick="acctTab('reg')">注册</button>
       </div>
       <div id="paneLogin">
-          <div class="acct-field"><label>用户名</label><input class="acct-input" id="lgUser" autocomplete="username" placeholder="小写字母/数字/下划线" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('lgPass').focus();}"></div>
+          <div class="acct-field"><label>用户名</label><input class="acct-input" id="lgUser" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="小写字母/数字/下划线" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('lgPass').focus();}"></div>
           <div class="acct-field"><label>密码</label><input class="acct-input" id="lgPass" type="password" autocomplete="current-password" placeholder="至少 6 位" onkeydown="if(event.key==='Enter'){event.preventDefault();acctLogin();}"></div>
           <div style="text-align:right;margin:-4px 0 8px"><button type="button" class="acct-forgot" onclick="acctForgot()" style="background:none;border:none;color:var(--gold-text);font-size:12px;font-family:inherit;cursor:pointer;padding:4px">忘记密码？用恢复码重置</button></div>
           <div id="lgForgot" style="display:none;border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg)">
             <div style="font-size:12px;color:var(--text-dim);line-height:1.6;margin-bottom:8px">两种方式任选其一：<b>绑定过邮箱</b>就点「发送验证码」；没绑定就用注册时保存的<b>恢复码</b>。重置后所有设备需重新登录，并会发给你一枚新的恢复码。</div>
-            <input class="acct-input" id="fgUser" placeholder="用户名" autocomplete="username" style="margin-bottom:8px">
+            <input class="acct-input" id="fgUser" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="用户名" autocomplete="username" style="margin-bottom:8px">
             <div style="display:flex;gap:6px;margin-bottom:8px">
-              <input class="acct-input" id="fgMail" inputmode="numeric" placeholder="邮箱验证码（6 位）" style="flex:1;margin:0">
+              <input class="acct-input" id="fgMail" inputmode="numeric" autocomplete="one-time-code" placeholder="邮箱验证码（6 位）" style="flex:1;margin:0">
               <button type="button" class="oauth-btn" id="fgSendBtn" style="width:auto;margin:0;white-space:nowrap;padding:10px 12px;font-size:12px" onclick="acctSendMailCode()">发送验证码</button>
             </div>
             <div style="text-align:center;font-size:11px;color:var(--text-faint);margin:-2px 0 8px">— 或用恢复码 —</div>
-            <input class="acct-input" id="fgCode" placeholder="恢复码，如 UUOO-XXXX-XXXX-XXXX" style="margin-bottom:8px">
+            <input class="acct-input" id="fgCode" autocapitalize="characters" autocorrect="off" spellcheck="false" placeholder="恢复码，如 UUOO-XXXX-XXXX-XXXX" style="margin-bottom:8px">
             <input class="acct-input" id="fgNew" type="password" autocomplete="new-password" placeholder="新密码（至少 6 位）" onkeydown="if(event.key==='Enter'){event.preventDefault();acctReset();}">
             <div class="acct-err" id="fgErr"></div>
             <button class="acct-btn" onclick="acctReset()">重置密码</button>
@@ -2213,7 +2213,7 @@ body{padding-bottom:var(--tab-h)}
           <button class="acct-btn" onclick="acctLogin()">登录</button>
         </div>
         <div id="paneReg" style="display:none">
-          <div class="acct-field"><label>用户名（登录用，注册后不可改）</label><input class="acct-input" id="rgUser" autocomplete="username" placeholder="3-20 位，小写字母/数字/下划线" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('rgNick').focus();}"></div>
+          <div class="acct-field"><label>用户名（登录用，注册后不可改）</label><input class="acct-input" id="rgUser" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="3-20 位，小写字母/数字/下划线" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('rgNick').focus();}"></div>
           <div class="acct-field"><label>昵称（展示用，可随时改）</label><input class="acct-input" id="rgNick" placeholder="中文/英文均可，≤20 字" onkeydown="if(event.key==='Enter'){event.preventDefault();document.getElementById('rgPass').focus();}"></div>
           <div class="acct-field"><label>密码</label><input class="acct-input" id="rgPass" type="password" autocomplete="new-password" placeholder="至少 6 位" onkeydown="if(event.key==='Enter'){event.preventDefault();acctRegister();}"></div>
           <div class="acct-field"><label>邮箱（选填，用于找回密码）</label><input class="acct-input" id="rgEmail" type="email" autocomplete="email" placeholder="不填也能正常使用" onkeydown="if(event.key==='Enter'){event.preventDefault();acctRegister();}"></div>
@@ -3941,7 +3941,7 @@ function _utt(text,lang,rate){
   return u;
 }
 // 通用轻提示条（TTS 提示 / 目标达成共用一个元素）
-function _toast(msg,ms,onTap){try{var d=document.getElementById('__ttsh');if(!d){d=document.createElement('div');d.id='__ttsh';d.style.cssText='position:fixed;left:50%;bottom:calc(var(--tab-h) + 26px);transform:translateX(-50%);z-index:600;background:rgba(40,40,40,.94);color:#fff;font-size:13px;line-height:1.5;padding:10px 16px;border-radius:12px;max-width:86%;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.3)';(document.body||document.documentElement).appendChild(d);}d.textContent=msg;d.style.display='block';
+function _toast(msg,ms,onTap){try{var d=document.getElementById('__ttsh');if(!d){d=document.createElement('div');d.id='__ttsh';d.setAttribute('role','status');d.setAttribute('aria-live','polite');d.style.cssText='position:fixed;left:50%;bottom:calc(var(--tab-h) + 26px);transform:translateX(-50%);z-index:600;background:rgba(40,40,40,.94);color:#fff;font-size:13px;line-height:1.5;padding:10px 16px;border-radius:12px;max-width:86%;text-align:center;box-shadow:0 4px 16px rgba(0,0,0,.3)';(document.body||document.documentElement).appendChild(d);}d.textContent=msg;d.style.display='block';
   // 可点的提示条：文案里写了「怎么办」，就得真能点过去，否则等于没说
   d.onclick=onTap?function(){d.style.display='none';try{onTap();}catch(e){}}:null;
   d.style.cursor=onTap?'pointer':'';d.style.minHeight=onTap?'44px':'';d.style.boxSizing='border-box';
@@ -4301,8 +4301,10 @@ function renderWrongBook(el){
   clr.type='button';clr.className='btn';clr.style.cssText='padding:6px 16px;font-size:12px;background:var(--surface);color:var(--text-dim);border:1px solid var(--border)';
   clr.textContent='🗑 清空错题本';
   clr.addEventListener('click',function(){
-    if(!confirm('把 '+list.length+' 个错题全部清掉？此操作不可撤销。'))return;
+    // 撤销优于确认：先清掉，给 6 秒「点这里撤销」，不弹系统确认框打断
+    var bak=_spWrongGet(),n=list.length;
     try{_spWrongSave({});_wrongRefresh();}catch(e){}
+    try{_toast('已清空 '+n+' 个错题 · 点这里撤销',6000,function(){_spWrongSave(bak);try{_wrongRefresh();}catch(e){}_toast('已恢复 '+n+' 个错题',1800);});}catch(e){}
   });
   foot.appendChild(clr);d.appendChild(foot);
   box.innerHTML='';box.appendChild(d);
@@ -7026,8 +7028,9 @@ try{
 }catch(e){}
 function acctEnter(){document.documentElement.classList.remove('locked');if(typeof appInit==='function')appInit();var d=START_SEC,deep=false;try{if(_deepSec){d=_deepSec;_deepSec=null;deep=true;}}catch(e){}showSection(d);try{if(!annBoot())wnBoot();}catch(e){try{wnBoot();}catch(e2){}}}
 function acctTab(w){var lg=w==='login';document.getElementById('tabLogin').classList.toggle('on',lg);document.getElementById('tabReg').classList.toggle('on',!lg);document.getElementById('paneLogin').style.display=lg?'':'none';document.getElementById('paneReg').style.display=lg?'none':'';}
-function acctRegister(){var u=(document.getElementById('rgUser').value||'').trim().toLowerCase();var nick=(document.getElementById('rgNick').value||'').trim();var pw=document.getElementById('rgPass').value||'';var err=document.getElementById('rgErr');err.textContent='';if(!/^[a-z0-9_]{3,20}$/.test(u)){err.textContent='用户名 3-20 位，仅小写字母/数字/下划线';return;}if(pw.length<6){err.textContent='密码至少 6 位';return;}var _em=(document.getElementById('rgEmail')||{}).value||'';apiFetch('/api/register',{method:'POST',body:{username:u,nickname:nick,password:pw,email:_em}}).then(function(r){if(!r.ok){err.textContent=r.status===0?'网络不可用，请检查连接后重试':((r.data&&r.data.err)||'注册失败');return;}acctSetAuth(r.data.token,r.data.user);if(r.data.recovery){showRecovery(r.data.recovery,true);}else{acctStartSession();}},function(){err.textContent='网络错误，请重试';});}
-function acctLogin(){var u=(document.getElementById('lgUser').value||'').trim().toLowerCase();var pw=document.getElementById('lgPass').value||'';var err=document.getElementById('lgErr');err.textContent='';if(!u||!pw){err.textContent='请输入用户名和密码';return;}apiFetch('/api/login',{method:'POST',body:{username:u,password:pw}}).then(function(r){if(!r.ok){err.textContent=r.status===0?'网络不可用，请检查连接后重试':((r.data&&r.data.err)||'登录失败');return;}acctSetAuth(r.data.token,r.data.user);acctStartSession();},function(){err.textContent='网络错误，请重试';});}
+function _acctBusy(fn,label){var b=document.querySelector('.acct-btn[onclick="'+fn+'()"]');if(!b)return function(){};if(b.disabled)return null;var t=b.textContent;b.disabled=true;b.setAttribute('aria-busy','true');b.textContent=label;return function(){b.disabled=false;b.removeAttribute('aria-busy');b.textContent=t;};}
+function acctRegister(){var u=(document.getElementById('rgUser').value||'').trim().toLowerCase();var nick=(document.getElementById('rgNick').value||'').trim();var pw=document.getElementById('rgPass').value||'';var err=document.getElementById('rgErr');err.textContent='';if(!/^[a-z0-9_]{3,20}$/.test(u)){err.textContent='用户名 3-20 位，仅小写字母/数字/下划线';return;}if(pw.length<6){err.textContent='密码至少 6 位';return;}var _em=(document.getElementById('rgEmail')||{}).value||'';var _done=_acctBusy('acctRegister','注册中…');if(!_done)return;apiFetch('/api/register',{method:'POST',body:{username:u,nickname:nick,password:pw,email:_em}}).then(function(r){_done();if(!r.ok){err.textContent=r.status===0?'网络不可用，请检查连接后重试':((r.data&&r.data.err)||'注册失败');return;}acctSetAuth(r.data.token,r.data.user);if(r.data.recovery){showRecovery(r.data.recovery,true);}else{acctStartSession();}},function(){_done();err.textContent='网络错误，请重试';});}
+function acctLogin(){var u=(document.getElementById('lgUser').value||'').trim().toLowerCase();var pw=document.getElementById('lgPass').value||'';var err=document.getElementById('lgErr');err.textContent='';if(!u||!pw){err.textContent='请输入用户名和密码';return;}var _done=_acctBusy('acctLogin','登录中…');if(!_done)return;apiFetch('/api/login',{method:'POST',body:{username:u,password:pw}}).then(function(r){_done();if(!r.ok){err.textContent=r.status===0?'网络不可用，请检查连接后重试':((r.data&&r.data.err)||'登录失败');return;}acctSetAuth(r.data.token,r.data.user);acctStartSession();},function(){_done();err.textContent='网络错误，请重试';});}
 function oauthLogin(p){if(!API_BASE)return;try{sessionStorage.setItem('oauth_go','1');}catch(e){}location.href=API_BASE+'/api/oauth/'+p+'/start';}
 function acctSync(silent){if(!ACCT.token||!API_BASE)return Promise.resolve();return acctPushProgress().then(function(p){if(p&&p.status===401){acctClearLocal();return p;}return apiFetch('/api/sync',{method:'POST',body:collectStats()});}).then(function(r){if(r&&r.status===401)acctClearLocal();else if(r&&r.ok&&r.data&&r.data.badges)badgeCelebrate(r.data.badges);return r;},function(){});}
 // ── 徽章解锁祝贺特效：对比本地已看过集合，新点亮的排队逐个弹全屏窗 ──
@@ -7633,7 +7636,7 @@ function spFinish(){document.getElementById('spBar').style.width='100%';document
     <div style="font-size:12px;color:var(--text-dim);margin-bottom:8px">输德语 → 拆读音+中文；输中文 → 反查德语。词库查不到自动查词典。</div>
     <div class="rule-box">
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
-        <input type="text" id="phInput" placeholder="输入德语词，如 Schule、Wasser…" oninput="renderPhTool()" style="flex:1;min-width:180px;padding:11px 14px;border-radius:24px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:15px;outline:none;font-family:inherit;box-shadow:var(--shadow)" lang="de">
+        <input type="text" id="phInput" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="输入德语词，如 Schule、Wasser…" oninput="renderPhTool()" style="flex:1;min-width:180px;padding:11px 14px;border-radius:24px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:15px;outline:none;font-family:inherit;box-shadow:var(--shadow)" lang="de">
         <button class="speak-btn" type="button" title="朗读" aria-label="朗读输入的词" onclick="var v=document.getElementById('phInput').value.trim();if(v)speakDE(v,this)">🔊</button>
       </div>
       <div id="phToolOut" style="margin-top:12px"></div>
@@ -7833,5 +7836,84 @@ body.sec-me .phfab,body.sec-pro .phfab,body.sec-support .phfab,body.sec-rank .ph
 .cl-txt small{font-size:11.5px;color:var(--text-faint)}
 .cl-hint{display:block;margin:6px auto 0;max-width:440px;min-height:44px;line-height:44px;text-align:center;font-size:13px;color:var(--gold-text);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
+<style id="ux-polish">
+/* UI/UX 体检（2026-12）：按术语清单逐项补的通用规则，见 docs/UX-CHECKLIST.md */
+/* 防呆·iOS 输入放大：输入框字号 <16px 时 iOS Safari 聚焦会自动放大整页，用户还得手动缩回 */
+@media (pointer:coarse){.acct-input,.say-row input,#sayInput,#conjIn,#searchInput,#spkRepeat,#clInput,#proCode,#phInput{font-size:16px}}
+/* 手势消歧：交互元素去掉双击缩放的判定等待，连点测验选项不会误缩放 */
+button,a,select,label,summary,[onclick],[role=button]{touch-action:manipulation}
+/* 等宽数字：会跳动的计数（打卡、掌握词、名次、得分）不左右晃 */
+.dash-stat b,.prof-stat b,.pf-n b,.rank-no,.sp-count,.quiz-score,.gq-score,.wb-n,.af-n,.rs-n,.sec-title-count,.lock-pv-n,.spk-rate-v,.num-big{font-variant-numeric:tabular-nums}
+/* 孤字抑制：标题末行不掉单字；正文段落末行尽量不孤零零一个字 */
+h1,h2,h3,.sec-title,.wn-tip b{text-wrap:balance}
+p,.wn-item span{text-wrap:pretty}
+/* 滚动穿透遏制：弹层打开时底层页面不跟着滚；弹层内部滚到底也不带底层 */
+:root:has(.rec-ov,.bcele-ov,.wn-ov,#phModal[style*="flex"]){overflow:hidden}
+.wn-sheet,.ph-card,.rec-box{overscroll-behavior:contain}
+/* 补上键盘可达后，非按钮的可点元素也要有焦点环 */
+[data-kb]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+</style>
+<script>
+/* UI/UX 体检（2026-12）的三条通用行为，ES5 写法：
+   1) 键盘可达：用 onclick 做成的 div/span（首页统计、测验入口卡、搭配行、语法示例词…）补 tabindex/role，Enter/空格可触发；
+      短文逐词小注 .rd-word 不补（一篇几十个，Tab 要按到天荒地老）。
+   2) 弹层焦点：打开时焦点进弹层、Tab 不外逃（焦点陷阱）、关闭后回到原按钮（焦点归还），补 aria-modal。
+   3) 减弱动态效果：系统开了「减少动态效果」时，代码里写死的 smooth 滚动也改成瞬时（CSS 那条管不到 JS）。 */
+(function(){
+  var NATIVE=/^(BUTTON|A|INPUT|SELECT|TEXTAREA|LABEL|SUMMARY|OPTION|VIDEO|AUDIO)$/;
+  var INTER='button,a[href],input,select,textarea,[onclick],[tabindex]';
+  function up(el){
+    if(NATIVE.test(el.tagName)||el.hasAttribute('tabindex')||el.hasAttribute('data-kb'))return;
+    if(el.classList&&el.classList.contains('rd-word'))return;
+    if(el.classList&&(el.classList.contains('ph-overlay')||el.classList.contains('wn-ov')))return;
+    el.setAttribute('tabindex','0');el.setAttribute('data-kb','1');
+    if(!el.hasAttribute('role')&&!el.querySelector(INTER))el.setAttribute('role','button');
+  }
+  function sweep(root){if(!root||root.nodeType!==1)return;if(root.hasAttribute('onclick'))up(root);var l=root.querySelectorAll('[onclick]');for(var i=0;i<l.length;i++)up(l[i]);}
+  document.addEventListener('keydown',function(e){
+    var t=e.target;if(!t||t.nodeType!==1||NATIVE.test(t.tagName))return;
+    if((e.key==='Enter'||e.key===' '||e.key==='Spacebar')&&t.hasAttribute('onclick')&&!e.repeat){e.preventDefault();t.click();}
+  });
+  /* 弹层：最上面那个可见的遮罩 */
+  var OV='.rec-ov,.bcele-ov,.wn-ov,#phModal';
+  function top(){var l=document.querySelectorAll(OV),i,el;for(i=l.length-1;i>=0;i--){el=l[i];if(el.offsetParent!==null||getComputedStyle(el).position==='fixed'&&getComputedStyle(el).display!=='none')return el;}return null;}
+  function focusables(ov){var l=ov.querySelectorAll('button,a[href],input,select,textarea,[tabindex]:not([tabindex="-1"])'),o=[],i;for(i=0;i<l.length;i++)if(!l[i].disabled&&l[i].getClientRects().length)o.push(l[i]);return o;}
+  var cur=null,ret=null;
+  function sync(){
+    var ov=top();if(ov===cur)return;
+    if(ov){
+      if(!cur)ret=document.activeElement;
+      var d=ov.querySelector('[role=dialog]')||ov.firstElementChild;
+      if(d){if(!d.hasAttribute('role'))d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');}
+      cur=ov;
+      setTimeout(function(){if(cur===ov&&!ov.contains(document.activeElement)){var f=focusables(ov);if(f.length)try{f[0].focus({preventScroll:true});}catch(e){}}},60);
+    }else{
+      cur=null;var r=ret;ret=null;
+      if(r&&r.focus&&document.documentElement.contains(r)&&r.getClientRects().length)try{r.focus({preventScroll:true});}catch(e){}
+    }
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.key!=='Tab'||!cur)return;var f=focusables(cur);if(!f.length)return;
+    var a=document.activeElement,first=f[0],last=f[f.length-1];
+    if(!cur.contains(a)){e.preventDefault();first.focus();}
+    else if(e.shiftKey&&a===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&a===last){e.preventDefault();first.focus();}
+  },true);
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)');
+  function calm(o){if(rm&&rm.matches&&o&&typeof o==='object'&&o.behavior==='smooth'){var c={},k;for(k in o)c[k]=o[k];c.behavior='auto';return c;}return o;}
+  try{var sv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(o){return sv.call(this,calm(o));};}catch(e){}
+  try{['scrollTo','scrollBy'].forEach(function(n){var f=window[n];if(f)window[n]=function(o){return arguments.length===1?f.call(window,calm(o)):f.apply(window,arguments);};});}catch(e){}
+  function start(){
+    sweep(document.body);
+    if(!window.MutationObserver)return;
+    var q=false;
+    new MutationObserver(function(ms){
+      for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==='attributes'){continue;}for(var j=0;j<m.addedNodes.length;j++)sweep(m.addedNodes[j]);}
+      if(!q){q=true;(window.requestAnimationFrame||setTimeout)(function(){q=false;sync();});}
+    }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style']});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 </body>
 </html>

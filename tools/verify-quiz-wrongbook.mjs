@@ -216,6 +216,11 @@ const r6 = await page.evaluate(async () => {
   out.cleared = document.getElementById('wrongBook').innerHTML === ''
     && Object.keys(JSON.parse(localStorage.getItem('spWrong_de'))).length === 0;
   out.sub = document.getElementById('qdWrong').textContent;
+  // 撤销优于确认：清空后提示条可点撤销，点了原样恢复，再清一次留给后面的断言
+  const t = document.getElementById('__ttsh');
+  out.undoShown = !!(t && t.style.display !== 'none' && /撤销/.test(t.textContent) && t.onclick);
+  if (out.undoShown) { t.click(); await wait(100); }
+  out.undone = Object.keys(JSON.parse(localStorage.getItem('spWrong_de') || '{}')).length;
 
   // 加权出题：错 9 次的该比错 1 次的常出得多
   localStorage.setItem('spWrong_de', JSON.stringify({
@@ -237,6 +242,8 @@ if (r6.badges.indexOf('错 5 次') < 0) bad(`没有显示每条错了几次："$
 if (r6.afterDel !== 'A3b,A3,A1') bad(`单条移除后应剩 A3b,A3,A1，实际 ${r6.afterDel}`);
 if (!r6.stillOpen) bad('重渲染后错题本自己合上了 —— 答错一题就收起，等于没法边练边看');
 if (!r6.cleared) bad('「清空错题本」没有真的清空');
+if (!r6.undoShown) bad('清空错题本后没有「点这里撤销」提示条');
+if (r6.undone !== 4) bad(`点撤销后错题应恢复 4 条，实际 ${r6.undone}`);
 if (!/暂无错题/.test(r6.sub)) bad(`清空后测验卡副标题没跟着更新："${r6.sub}"`);
 // 9:1 的权重，实测约 8.5:1；给足余量只断言「明显偏向错得多的」
 if (!(r6.ratio > 3)) bad(`错题本出题没有按错次加权：错 9 次 : 错 1 次 = ${r6.ratio.toFixed(2)}:1（应远大于 1）`);

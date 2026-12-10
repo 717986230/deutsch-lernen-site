@@ -113,7 +113,10 @@ await p.waitForFunction(() => window._DEC);               // 等德语词库到�
 ```
 
 回归至少覆盖这些版块：
-`home phrases reading series dialog spell quiz rank grammar pronunciation numbers support me`
+`home phrases reading series dialog resto clips kolloc affix spell quiz rank grammar pronunciation numbers support me wordbook`
+
+> UI/UX 约定（触控、焦点、弹层、减弱动态、输入框字号、等宽数字、撤销优于确认等）的逐条现状见
+> [`docs/UX-CHECKLIST.md`](docs/UX-CHECKLIST.md)，其中带 `verify-*` 的由 `npm run verify` 守着。
 
 ---
 
@@ -169,3 +172,10 @@ await p.waitForFunction(() => window._DEC);               // 等德语词库到�
 5. **别把可访问性/对比度问题"看截图"下结论**：本仓库的容器只有点阵中文字体，
    竖排（`writing-mode`）渲染不可信；判断要靠**量数值**（`getBoundingClientRect`、对比度计算），
    不要凭截图观感就改。
+
+6. **新弹层要能被通用规则认出来**：`src.html` 末尾 `<style id="ux-polish">` + 紧跟的脚本按类名 `.rec-ov/.bcele-ov/.wn-ov/#phModal`
+   统一做「锁底层滚动 + 焦点陷阱 + 焦点归还 + aria-modal」。新加整屏弹层请复用这几个类，或把选择器加进两处列表；
+   手机上的输入框字号必须 ≥16px（否则 iOS 聚焦会放大整页，`verify-ux` 会报）。
+7. **可点的 div/span 不用手动补键盘支持**：通用脚本会给带 `onclick` 属性的非按钮元素加 `tabindex`/`role=button` 并响应 Enter/空格。
+   但用 `el.onclick=` 属性赋值的不会被识别——能用 `<button>` 就用 `<button>`。
+
