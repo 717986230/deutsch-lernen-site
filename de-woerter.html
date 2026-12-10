@@ -28,7 +28,7 @@
 {"@type":"ListItem","position":1,"name":"德语学习手册","item":"https://www.uuoo.site/"},
 {"@type":"ListItem","position":2,"name":"主题词表"}]}]}</script>
 <!-- 由 tools/gen-seo-pages.mjs 生成，勿手改；内容源自 src.html，改完请重跑 npm run gen:seo -->
-<!-- src-hash:ae3b65548232 -->
+<!-- src-hash:506250219b46 -->
 <style>#account{display:block}#account .auth-stage{display:none}
 
 :root{
@@ -1183,6 +1183,23 @@ body.sec-me .phfab,body.sec-pro .phfab,body.sec-support .phfab,body.sec-rank .ph
 .cl-txt i{font-style:normal;font-size:13px;color:var(--text-dim)}
 .cl-txt small{font-size:11.5px;color:var(--text-faint)}
 .cl-hint{display:block;margin:6px auto 0;max-width:440px;min-height:44px;line-height:44px;text-align:center;font-size:13px;color:var(--gold-text);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+
+/* UI/UX 体检（2026-12）：按术语清单逐项补的通用规则，见 docs/UX-CHECKLIST.md */
+/* 防呆·iOS 输入放大：输入框字号 <16px 时 iOS Safari 聚焦会自动放大整页，用户还得手动缩回 */
+@media (pointer:coarse){.acct-input,.say-row input,#sayInput,#conjIn,#searchInput,#spkRepeat,#clInput,#proCode,#phInput{font-size:16px}}
+/* 手势消歧：交互元素去掉双击缩放的判定等待，连点测验选项不会误缩放 */
+button,a,select,label,summary,[onclick],[role=button]{touch-action:manipulation}
+/* 等宽数字：会跳动的计数（打卡、掌握词、名次、得分）不左右晃 */
+.dash-stat b,.prof-stat b,.pf-n b,.rank-no,.sp-count,.quiz-score,.gq-score,.wb-n,.af-n,.rs-n,.sec-title-count,.lock-pv-n,.spk-rate-v,.num-big{font-variant-numeric:tabular-nums}
+/* 孤字抑制：标题末行不掉单字；正文段落末行尽量不孤零零一个字 */
+h1,h2,h3,.sec-title,.wn-tip b{text-wrap:balance}
+p,.wn-item span{text-wrap:pretty}
+/* 滚动穿透遏制：弹层打开时底层页面不跟着滚；弹层内部滚到底也不带底层 */
+:root:has(.rec-ov,.bcele-ov,.wn-ov,#phModal[style*="flex"]){overflow:hidden}
+.wn-sheet,.ph-card,.rec-box{overscroll-behavior:contain}
+/* 补上键盘可达后，非按钮的可点元素也要有焦点环 */
+[data-kb]:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 </style>
 </head>
 <body>
